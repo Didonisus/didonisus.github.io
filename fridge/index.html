@@ -76,9 +76,9 @@ form{display:flex;gap:8px}
 #q{flex:1;height:52px;border:0;border-radius:99px;padding:0 20px;background:var(--fill);font-size:16px}
 #q::placeholder{color:#6b675f}
 form button{min-height:52px;flex:none}
-#msg{font-size:14px;color:var(--soft);margin:10px 4px 0}
-#msg button{min-height:0;padding:0 4px;text-decoration:underline;font-weight:600;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:14px 4px;margin-top:18px}
+#msg{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14px;color:var(--soft);background:var(--card);margin:2px 0 0;padding:6px 4px 0}
+#msg button{flex:none;padding:0 14px;background:var(--fill);font-weight:600;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:14px 4px;margin-top:10px}
 .grid button{padding:0;border-radius:16px;display:grid;justify-items:center;align-content:start;gap:6px;position:relative;font-size:14px;font-weight:500}
 .dot{display:grid;place-items:center;border-radius:50%;background:var(--c)}
 .grid .dot{width:60px;height:60px;transition:background .15s}
@@ -88,18 +88,22 @@ form button{min-height:52px;flex:none}
 .grid i{position:absolute;top:-2px;left:calc(50% + 14px);width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
 .grid i svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .grid [aria-pressed=false] i{display:none}
+#grid .off .dot{background:none;border:2px dashed #aaa088}
+.grid .off svg{opacity:.45}.grid .off i svg{opacity:1}
+.grid .off>span:last-of-type{color:var(--soft)}
 .grid .plus .dot{background:none;border:2px dashed #aaa088}
 .grid .plus svg{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .grid p{grid-column:1/-1;text-align:center;padding:20px 12px;color:var(--soft)}
 #msg:empty{display:none}
 #go{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;min-height:68px;border-radius:24px;font-size:18px;line-height:1.35;padding:10px 22px}
 #go svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#go:disabled{background:#e2dac7;color:var(--soft);cursor:default}#go:disabled small{color:var(--soft)}#go:disabled svg{display:none}
 #go small{display:block;font-size:14px;font-weight:400;color:#d9d3c6}
 .deco{position:absolute;right:-14px;bottom:-22px;width:112px;height:112px;color:#15141414;pointer-events:none}
 #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 #tabs button{padding:0 13px;font-size:14px;font-weight:500;background:var(--fill)}
 #tabs [aria-pressed=true]{background:var(--ink);color:#fff}
-#tip{margin-top:12px}
+#tip{margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{background:var(--fill);padding:0 15px;font-size:15px;font-weight:500}
 .chips [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -131,6 +135,7 @@ nav [data-v=open] b{position:absolute;top:-3px;right:-5px;min-width:24px;height:
 #fr.drag{transition:none}
 #fr .head{flex:none;padding:22px 4px 0;position:relative;touch-action:none;cursor:grab}
 #fr .head::before{content:"";position:absolute;top:9px;left:50%;margin-left:-20px;width:40px;height:4px;border-radius:2px;background:#c9c0ac}
+#msg{top:-16px}
 #fr .card{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px}
 #fr #go{flex:none}
 .open+#shade{opacity:1;pointer-events:auto}
@@ -163,7 +168,7 @@ nav [data-v=open] b{position:absolute;top:-3px;right:-5px;min-width:24px;height:
 .ring text{text-anchor:middle;fill:var(--ink);font-family:inherit}
 .pop .ring{animation:pop .35s ease-out}@keyframes pop{from{transform:rotate(-14deg) scale(.95)}}
 .pick h2{font-size:clamp(28px,5vw,34px);text-align:center}
-.sub{text-align:center;margin-top:6px}
+.sub{text-align:center;margin-top:6px}.sub+.ring{margin-top:14px}
 .buy{position:relative;overflow:hidden;margin-top:16px;background:var(--pink);border-radius:20px;padding:15px 18px;font-weight:600}.buy .deco{width:74px;height:74px;bottom:-20px;right:8px}
 ol{list-style:none;margin:20px 0 16px;padding:0;counter-reset:n;display:grid;gap:12px}
 li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:12px}
@@ -210,7 +215,7 @@ li::before{content:counter(n);width:28px;height:28px;border-radius:50%;backgroun
 #disc{width:100%;height:100%}
 #disc svg{display:block;width:100%;height:100%}
 #disc .hit path{fill:var(--ink)}#disc .hit text{fill:#fff}
-#rand .wheel{width:min(100%,460px)}#rou>.card:not(#won){padding:30px 8px 16px}#rand .two{padding:0 8px}
+#rand .wheel{width:min(100%,460px)}#rou>.card:not(#won){padding:30px 8px 16px;overflow:clip}#rand .two{padding:0 8px}
 #swap{display:flex;align-items:center;justify-content:center;gap:7px}#swap svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #disc text{font:600 13px Pretendard,"Apple SD Gothic Neo",sans-serif;fill:var(--ink);text-anchor:end;dominant-baseline:central}
 .pin{position:absolute;top:-23px;left:50%;margin-left:-13px;width:26px;height:32px;overflow:visible}
@@ -236,7 +241,7 @@ li::before{content:counter(n);width:28px;height:28px;border-radius:50%;backgroun
 <div class="seg" id="side" role="group" aria-label="화면"></div>
 <section class="view" id="rand" aria-label="랜덤 메뉴">
   <style>
-#rou{display:grid;gap:12px}
+#rou{display:grid;gap:12px;scroll-margin-top:12px}
 #deck{padding-top:14px}
 .pile{position:relative;margin-bottom:16px}
 .pile::before,.pile::after{content:"";position:absolute;inset:0;border-radius:32px;background:var(--b2);transform:rotate(-3deg) translateY(-4px)}
@@ -388,7 +393,7 @@ const NOODLE=['라면','소면','우동면','파스타면','떡'];
 const KIND=[['전체',()=>true],['밥',r=>r.k==='밥'],['국물',r=>r.k==='국물'],['반찬',r=>r.k==='반찬'||r.k==='구이'],['면·떡',r=>r.q.some(g=>g.some(x=>NOODLE.includes(x)))]];
 const FIL=[['quick','15분 안에',r=>r.t<=15],['mild','안 맵게',r=>!r.h]];
 const KEY='fridge-dinner-v1';
-let st={have:['달걀','김치','두부','대파','양파','참치캔'],off:[],fil:[],pick:null,seen:[],sample:true,tab:'내 냉장고',kind:'전체',rk:'룰렛',wheel:[],won:null,deck:{},at:{},q:''},undo=null;
+let st={have:['달걀','김치','두부','대파','양파','참치캔'],off:[],fil:[],pick:null,seen:[],sample:true,tab:'내 냉장고',kind:'전체',rk:'룰렛',wheel:[],won:null,deck:{},at:{},q:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.have))st={...st,...s,q:''}}catch(e){}
 const tidy=()=>{if(!['룰렛','배달','집밥'].includes(st.rk))st.rk='룰렛';if(!st.deck||!st.at){st.deck={};st.at={}}if(!KIND.some(k=>k[0]===st.kind))st.kind='전체';st.fil=st.fil.filter(i=>FIL.some(f=>f[0]===i));if(st.tab!=='내 냉장고'&&st.tab!=='양념'&&!CAT[st.tab])st.tab='내 냉장고'};tidy();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -422,6 +427,11 @@ function rank(kind=st.kind){
     return{r,miss,use:all,core:use.some(x=>!PAN.includes(x)),score:all.length+use.filter(x=>!PAN.includes(x)).length};
   }).filter(x=>x.core&&x.miss.length<2).sort((a,b)=>a.miss.length-b.miss.length||b.score-a.score||a.r.t-b.r.t);
 }
+// 고른 종류에 만들 메뉴가 없으면 전체에서 고름
+function goal(){
+  const full=k=>rank(k).some(x=>!x.miss.length);
+  return full(st.kind)?st.kind:full('전체')?'전체':rank().length?st.kind:'전체';
+}
 function next(){
   let l=rank();const full=l.filter(x=>!x.miss.length);if(full.length)l=full;
   if(!l.length){st.pick=null;return}
@@ -431,14 +441,20 @@ function next(){
 }
 const press=(id,on,label,attr='')=>`<button type="button" ${attr} data-v="${esc(id)}" aria-pressed="${on}">${esc(label)}</button>`;
 const TICK='M5 12.5l4.5 4.5L19 7.5',CROSS='M6 6l12 12M18 6L6 18';
+// 뺀 재료는 자리를 지키다가 탭을 옮기거나 창을 다시 열 때 사라짐
+let row=[];const settle=()=>row=[...st.have];
+const ghost=n=>`<button type="button" class="off" data-v="${esc(n)}" title="${esc(n)}" aria-label="${esc(n)} 다시 넣기">${dot(n)}<span>${esc(n)}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></button>`;
+const find=q=>[...Object.values(CAT).flat(),...PAN].filter(n=>n.includes(q)||Object.keys(ALIAS).some(a=>ALIAS[a]===n&&a.includes(q)));
 const tile=(n,mine)=>`<button type="button" data-v="${esc(n)}" title="${esc(n)}" ${mine?`aria-label="${esc(n)} 빼기"`:`aria-pressed="${has(n)}"`}>${dot(n)}<span>${esc(n)}</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${mine?CROSS:TICK}"/></svg></i></button>`;
 function quick(){
-  const q=st.q.trim(),mine=!q&&st.tab==='내 냉장고',all=[...Object.values(CAT).flat(),...PAN];
+  const q=st.q.trim(),mine=!q&&st.tab==='내 냉장고';
+  row=[...row,...st.have.filter(x=>!row.includes(x))];
+  if(mine&&st.have.length&&!$('msg').textContent)$('msg').textContent='누르면 빠져요.';
   $('add').hidden=!$('q').value.trim();
   $('tabs').hidden=!!q;$('tip').hidden=!!q||st.tab!=='양념';
-  $('tabs').innerHTML=['내 냉장고',...Object.keys(CAT),'양념'].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===st.tab}">${c}${c==='내 냉장고'?` ${st.have.length}`:''}</button>`).join('');
-  const l=q?all.filter(n=>n.includes(q)||Object.keys(ALIAS).some(a=>ALIAS[a]===n&&a.includes(q))):mine?st.have:st.tab==='양념'?PAN:CAT[st.tab];
-  $('grid').innerHTML=l.map(n=>tile(n,mine)).join('')+(mine?`<button type="button" class="plus" data-v="+"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span><span>더 넣기</span></button>`:q&&!l.length?'<p>목록에 없는 재료예요. 넣기를 누르면 그대로 넣어 둘게요.</p>':'');
+  $('tabs').innerHTML=['내 냉장고',...Object.keys(CAT),'양념'].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===st.tab}">${c==='양념'?'밥·양념':c}${c==='내 냉장고'?` ${st.have.length}`:''}</button>`).join('');
+  const l=q?find(q):mine?row:st.tab==='양념'?PAN:CAT[st.tab];
+  $('grid').innerHTML=l.map(n=>mine&&!st.have.includes(n)?ghost(n):tile(n,mine)).join('')+(mine?`<button type="button" class="plus" data-v="+"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span><span>더 넣기</span></button>`:q&&!l.length?'<p>목록에 없는 재료예요. 넣기를 누르면 그대로 넣어 둘게요.</p>':'');
 }
 function ends(){const c=$('car');if(!c)return;const[p,n]=$('more').querySelectorAll('[data-go]');p.disabled=c.scrollLeft<4;n.disabled=c.clientWidth>0&&c.scrollLeft+c.clientWidth>c.scrollWidth-4}
 function slide(d){const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+10),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -451,12 +467,13 @@ function draw(pop){
   $('kind').innerHTML=KIND.map(([k])=>{const a=rank(k),c=a.filter(x=>!x.miss.length).length;return`<button type="button" data-v="${k}" aria-pressed="${k===st.kind}" ${a.length||k===st.kind?'':'disabled'}>${k}<small>${c}개</small></button>`}).join('');
   $('filt').innerHTML=FIL.map(([i,n])=>press(i,st.fil.includes(i),n)).join('');
   quick();
-  const every=st.kind==='전체'?l:rank('전체'),now=every.filter(x=>!x.miss.length).length;
-  $('ready').textContent=now?`${now}가지 메뉴가 가능해요`:every.length?`재료 하나만 더 있으면 ${every.length}가지가 가능해요`:'재료를 먼저 넣어 주세요';
+  const every=st.kind==='전체'?l:rank('전체'),k=goal(),to=k===st.kind?l:every,now=to.filter(x=>!x.miss.length).length,from=st.kind==='전체'?'':k==='전체'?'전체에서 ':`${k} 종류로 `;
+  $('go').disabled=!st.have.length;
+  $('ready').textContent=!st.have.length?'재료를 먼저 넣어 주세요':now?`${from}${now}가지 메뉴가 가능해요`:to.length?`재료 하나만 더 있으면 ${from}${to.length}가지가 가능해요`:st.fil.length?'고른 조건에 맞는 메뉴가 없어요':'아는 재료를 하나 더 넣어 주세요';
   $('filt').innerHTML=FIL.map(([i,n])=>press(i,st.fil.includes(i),n)).join('');
   quick();
   const p=l.find(x=>x.r.n===st.pick);
-  $('pick').innerHTML=p?`<div class="${pop?'pop':''}">${ring(p)}<h2>${p.r.n}</h2><p class="note sub">${p.r.k} · ${p.r.h?'매콤해요':'맵지 않아요'} · ${esc(p.use.join(', '))}</p>
+  $('pick').innerHTML=p?`<div class="${pop?'pop':''}"><h2>${p.r.n}</h2><p class="note sub">${p.r.k} · ${p.r.h?'매콤해요':'맵지 않아요'} · ${esc(p.use.join(', '))}</p>${ring(p)}
   ${p.miss.length?`<p class="buy">${p.miss.join(', ')} 필요${deco('d2')}</p>`:''}
   <ol>${p.r.s.map(s=>`<li>${s}</li>`).join('')}</ol><p class="note">1~2인분 기준이에요. 없는 재료는 빼고, 간은 보면서 맞춰 주세요.</p>
   <div class="act"><button class="main" type="button" data-a="next">다른 메뉴</button><button class="line" type="button" data-a="copy">친구에게 보낼 글 복사</button>${tube(p.r.n)}</div></div>`
@@ -471,36 +488,46 @@ function draw(pop){
   $('car')?.addEventListener('scroll',ends,{passive:true});ends();
   save();
 }
-const say=(t,u)=>{$('msg').textContent=t;if(u){undo=u;const b=document.createElement('button');b.type='button';b.textContent='되돌리기';b.onclick=()=>{st.have=undo;say('되돌렸어요.');draw()};$('msg').append(' ',b)}};
+const say=(t,label,f)=>{$('msg').textContent='';const x=document.createElement('span');x.textContent=t;$('msg').append(x);if(f){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=f;$('msg').append(b)}};
 const change=()=>{st.sample=false;st.seen=[];st.chosen=false};
-function put(raw){
+// 이름이 일부만 맞으면 후보가 하나일 때만 그 재료로 넣고, 여럿이면 고르게 남겨 둠(돌려주는 값)
+function put(raw,asis){
   const name=s=>{const k=s.replace(/\s/g,'');return ALIAS[k]||(known(k)||PAN.includes(k)?k:null)};
-  const out=[];
-  for(const part of raw.split(/[,\n·、]+/).map(s=>s.trim()).filter(Boolean)){
-    const n=name(part);if(n)out.push(n);else{const w=part.split(/\s+/);w.some(name)?out.push(...w.map(x=>name(x)||x)):out.push(part)}
-  }
-  if(!out.length)return;
-  change();const odd=[];
-  for(const n0 of out){const n=n0.slice(0,20);
-    if(PAN.includes(n))st.off=st.off.filter(x=>x!==n);
-    else{if(!st.have.includes(n))st.have.push(n);if(!known(n))odd.push(n)}}
-  say(odd.length?`${josa(odd.join(', '),'은','는')} 넣어 뒀지만 아직 아는 메뉴가 없어요.`:`${josa(out.join(', '),'을','를')} 넣었어요.`);
-  draw();
+  const out=[],ask=[];let guess='';
+  const add=s=>{const n=name(s),c=n||asis?[]:find(s.replace(/\s/g,''));if(n)out.push(n);else if(c.length>1)ask.push(s);else{if(c.length)guess=s;out.push(c[0]||s)}};
+  const parts=raw.split(/[,\n·、]+/).map(s=>s.trim()).filter(Boolean);
+  for(const part of parts){const w=part.split(/\s+/);!asis&&!name(part)&&w.some(name)?w.forEach(add):add(part)}
+  if(!out.length&&!ask.length)return'';
+  const list=[...new Set(out.map(n=>n.slice(0,20)))],pan=list.filter(n=>PAN.includes(n)),mine=list.filter(n=>!PAN.includes(n)),odd=mine.filter(n=>!known(n)),had=pan.every(has),before=[...st.have];
+  if(list.length){change();st.off=st.off.filter(x=>!pan.includes(x));st.have.push(...mine.filter(n=>!st.have.includes(n)));settle()}
+  st.tab=pan.length&&!mine.length?'양념':'내 냉장고';
+  const t=[];
+  if(odd.length)t.push(`${josa(odd.join(', '),'은','는')} 넣어 뒀지만 아직 아는 메뉴가 없어요.`);
+  else if(mine.length)t.push(`${josa(mine.join(', '),'을','를')} 넣었어요.`);
+  if(pan.length)t.push(mine.length?`${josa(pan.join(', '),'은','는')} 밥·양념 탭에 있어요.`:had?`${josa(pan.join(', '),'은','는')} 이미 켜져 있어요.`:`${josa(pan.join(', '),'을','를')} 켰어요.`);
+  if(ask.length)t.push(`‘${ask[0]}’에 맞는 재료가 여러 개예요. 골라 주세요.`);
+  const lit=ask[0]||(parts.length===1&&out.length===1?guess:'');
+  say(t.join(' '),'그대로 넣기',lit&&(()=>{if(!ask.length)st.have=before;$('q').value='';st.q='';put(lit,true)}));
+  draw();return ask.join(', ');
 }
-function drop(n){const b=[...st.have];change();st.have=st.have.filter(x=>x!==n);say(`${josa(n,'을','를')} 뺐어요.`,b);draw()}
+function drop(n){const b=[...st.have];change();st.have=st.have.filter(x=>x!==n);say(`${josa(n,'을','를')} 뺐어요.`,'되돌리기',()=>{st.have=b;say('되돌렸어요.');draw()});draw()}
+function back(n){change();st.have=row.filter(x=>x===n||st.have.includes(x));say(`${josa(n,'을','를')} 다시 넣었어요.`);draw()}
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.v,b)});
 const refocus=(id,v)=>[...$(id).children].find(b=>b.dataset.v===v)?.focus();
 const view=v=>{st.view=v==='rand'?v:'res';$('app').dataset.view=st.view;$('side').innerHTML=[['rand','랜덤 메뉴'],['res','냉장고 메뉴']].map(([i,n])=>press(i,i===st.view,n)).join('');for(const b of $('nav').querySelectorAll('[data-v=rand],[data-v=res]'))b.setAttribute('aria-pressed',b.dataset.v===st.view);save();ends()};
 // 바텀시트: 휴대폰 폭에서만 열리고, 넓은 화면에서는 왼쪽에 늘 보임
 const wide=matchMedia('(min-width:820px)');
-function sheet(o){
+// 열 때 방문 기록을 한 칸 쌓아, 뒤로 가기로 창만 닫히게 함
+function sheet(o,byHistory){
   o=o&&!wide.matches;const f=$('fr');if(f.classList.contains('open')===o)return;
+  if(!byHistory)try{if(o){history.scrollRestoration='manual';history.pushState({sheet:1},'')}else if(history.state?.sheet)history.back()}catch(e){}
   f.classList.toggle('open',o);document.documentElement.classList.toggle('lock',o);
   o?(f.setAttribute('role','dialog'),f.setAttribute('aria-modal','true')):(f.removeAttribute('role'),f.removeAttribute('aria-modal'));
   for(const e of[document.querySelector('header'),document.querySelector('.right'),$('nav')])e.inert=o;
-  if(o){$('q').value='';st.q='';quick();$('shut').focus()}else $('nav').querySelector('[data-v=open]').focus();
+  if(o){$('q').value='';st.q='';settle();if(!st.sample)$('msg').textContent='';quick();$('shut').focus()}else $('nav').querySelector('[data-v=open]').focus();
 }
 wide.addEventListener('change',()=>sheet(false));
+addEventListener('popstate',()=>{const o=!!history.state?.sheet;sheet(o,true);if(!o)setTimeout(()=>history.scrollRestoration='auto',100)});
 $('shut').onclick=$('shade').onclick=()=>sheet(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
 {let y=null;const h=$('head'),f=$('fr');
@@ -558,11 +585,13 @@ function turn(){
   if(busy)return;busy=true;$('spin').disabled=$('swap').disabled=true;st.won=null;prize();
   const i=Math.floor(Math.random()*N),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,to=-i*ARC+(Math.random()-.5)*ARC*.7;
   rot+=1800+(((to-rot)%360)+360)%360;
+  if($('rou').getBoundingClientRect().top<0)$('rou').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});
   const d=$('disc');d.style.transition=calm?'none':'transform 3.6s cubic-bezier(.12,.7,.1,1)';d.style.transform=`rotate(${rot}deg)`;
   const id=st.wheel[i];
   setTimeout(()=>{busy=false;$('spin').disabled=$('swap').disabled=false;st.won=id;prize();save();$('spin').textContent='다시 돌리기';if($('won').getBoundingClientRect().bottom>innerHeight-90)$('won').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},calm?0:3700);
 }
 const reset=()=>{const d=$('disc');d.style.transition='none';rot=0;d.style.transform='';$('spin').textContent='룰렛 돌리기'};
+const land=()=>{const i=st.wheel.indexOf(st.won);if(i<0)return;rot=-i*ARC;$('disc').style.transform=`rotate(${rot}deg)`;$('spin').textContent='다시 돌리기'};
 $('spin').onclick=turn;
 $('swap').onclick=()=>{reset();deal();wheel();save()};
 on('rk',k=>{if(busy)return;st.rk=k;mode();save();refocus('rk',k)});
@@ -571,12 +600,12 @@ $('draw').onclick=()=>card(1);$('prev').onclick=()=>card(-1);
 p.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
 p.addEventListener('pointercancel',()=>x0=null);
 addEventListener('pointerup',e=>{if(x0===null)return;const x=e.clientX-x0,y=e.clientY-y0;x0=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5){if(x<0)card(1);else if(!$('prev').disabled)card(-1)}})}
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;if(!v.trim())return;st.q='';st.tab='내 냉장고';put(v);setTimeout(()=>{$('q').value='';st.q='';quick()},0)});
-$('q').addEventListener('input',e=>{st.q=e.target.value.split(/[,\n]/).pop();quick()});
-on('tabs',n=>{st.tab=n;$('msg').textContent='';quick();save();refocus('tabs',n)});
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;if(!v.trim())return;st.q='';const left=put(v);setTimeout(()=>{$('q').value=left;st.q=left.split(', ')[0];quick()},0)});
+$('q').addEventListener('input',e=>{st.q=e.target.value.split(/[,\n]/).pop();$('msg').textContent='';quick()});
+on('tabs',n=>{st.tab=n;$('msg').textContent='';settle();quick();save();refocus('tabs',n)});
 on('grid',n=>{
-  if(n==='+'){st.tab='채소';quick();save();refocus('tabs','채소');return}
-  if(!st.q&&st.tab==='내 냉장고'){drop(n);return}
+  if(n==='+'){st.tab='채소';$('msg').textContent='';settle();quick();save();refocus('tabs','채소');return}
+  if(!st.q&&st.tab==='내 냉장고'){st.have.includes(n)?drop(n):back(n);refocus('grid',n);return}
   change();$('msg').textContent='';
   if(PAN.includes(n))st.off=st.off.includes(n)?st.off.filter(x=>x!==n):[...st.off,n];
   else st.have=st.have.includes(n)?st.have.filter(x=>x!==n):[...st.have,n];
@@ -585,7 +614,7 @@ on('grid',n=>{
 const refilter=()=>{st.chosen=false;st.seen=st.pick?[st.pick]:[];next();draw(true)};
 on('kind',k=>{st.kind=k;refilter();refocus('kind',k)});
 on('filt',i=>{st.fil=st.fil.includes(i)?st.fil.filter(x=>x!==i):[...st.fil,i];refilter();refocus('filt',i)});
-on('go',()=>{sheet(false);st.chosen=false;next();draw(true);show()});
+on('go',()=>{sheet(false);st.kind=goal();settle();st.chosen=false;next();draw(true);show()});
 addEventListener('resize',ends);
 $('more').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!e.target.closest('.car'))return;e.preventDefault();const t=d<0?e.target.previousElementSibling:e.target.nextElementSibling;if(t){t.focus({preventScroll:true});slide(d)}});
 on('more',(n,b)=>{if(b.dataset.go){slide(+b.dataset.go);return}st.pick=n;st.chosen=true;draw(true);show()});
@@ -600,7 +629,7 @@ $('copy').onclick=async()=>{const b=$('copy');
   try{await navigator.clipboard.writeText($('prompt').textContent);b.textContent='복사했어요'}
   catch(e){getSelection().selectAllChildren($('prompt'));b.textContent='글을 선택해 뒀어요. 직접 복사해 주세요'}
   setTimeout(()=>b.textContent='프롬프트 복사',2200)};
-const start=d=>{if(d&&d.have){st={...st,...d};tidy();$('q').value=d.draft||''}if(!Array.isArray(st.wheel)||st.wheel.length!==N||!st.wheel.every(byId))deal();wheel();mode();view(st.view);draw();if(st.sample&&st.tab==='내 냉장고')say('예시 재료예요. 누르면 빠져요.')};
+const start=d=>{if(d&&d.have){st={...st,...d};tidy();$('q').value=d.draft||''}if(!Array.isArray(st.wheel)||st.wheel.length!==N||!st.wheel.every(byId))deal();wheel();land();settle();mode();view(st.view);draw();if(st.sample&&st.tab==='내 냉장고')say('예시 재료예요. 누르면 빠져요.');if(history.state?.sheet)sheet(true,true)};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...st,draft:$('q').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
